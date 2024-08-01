@@ -1,20 +1,24 @@
-package com.ruoyi.file.service;
+package com.ruoyi.file.service.Impl;
 
-import java.io.InputStream;
 import com.alibaba.nacos.common.utils.IoUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 import com.github.tobato.fastdfs.domain.fdfs.StorePath;
 import com.github.tobato.fastdfs.service.FastFileStorageClient;
 import com.ruoyi.common.core.utils.file.FileTypeUtils;
+import com.ruoyi.file.service.ISysFileService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.InputStream;
 
 /**
  * FastDFS 文件存储
  *
  * @author ruoyi
  */
+@Primary
 @Service
 public class FastDfsSysFileServiceImpl implements ISysFileService
 {

@@ -1,20 +1,24 @@
-package com.ruoyi.file.service;
+package com.ruoyi.file.service.Impl;
 
-import java.io.InputStream;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 import com.alibaba.nacos.common.utils.IoUtils;
 import com.ruoyi.file.config.MinioConfig;
+import com.ruoyi.file.service.ISysFileService;
 import com.ruoyi.file.utils.FileUploadUtils;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.InputStream;
 
 /**
  * Minio 文件存储
  *
  * @author ruoyi
  */
+//可以通过注解@Primary指定需要使用的文件接口。
+//@Primary
 @Service
 public class MinioSysFileServiceImpl implements ISysFileService
 {

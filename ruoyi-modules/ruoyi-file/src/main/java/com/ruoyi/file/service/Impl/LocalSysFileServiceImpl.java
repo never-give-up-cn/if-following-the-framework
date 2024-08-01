@@ -1,17 +1,25 @@
-package com.ruoyi.file.service;
+package com.ruoyi.file.service.Impl;
 
+import com.ruoyi.file.service.ISysFileService;
+import com.ruoyi.file.utils.FileUploadUtils;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import com.ruoyi.file.utils.FileUploadUtils;
 
 /**
  * 本地文件存储
- * 
+ *
+ * 本地文件存储：LocalSysFileServiceImpl.java
+ *
+ * Minio 文件存储：MinioSysFileServiceImpl.java
+ *
+ * FastDFS文件存储：FastDfsSysFileServiceImpl.java
+ *
  * @author ruoyi
  */
-@Primary
+//可以通过注解@Primary指定需要使用的文件接口。
+//@Primary
+//@Primary
 @Service
 public class LocalSysFileServiceImpl implements ISysFileService
 {
