@@ -1,5 +1,6 @@
 package com.ruoyi.gateway.config;
 
+import com.ruoyi.gateway.handler.HystrixFallbackHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,6 +21,9 @@ public class RouterFunctionConfiguration
     @Autowired
     private ValidateCodeHandler validateCodeHandler;
 
+    @Autowired
+    private HystrixFallbackHandler hystrixFallbackHandler;
+
     @SuppressWarnings("rawtypes")
     @Bean
     public RouterFunction routerFunction()
@@ -27,5 +31,15 @@ public class RouterFunctionConfiguration
         return RouterFunctions.route(
                 RequestPredicates.GET("/code").and(RequestPredicates.accept(MediaType.TEXT_PLAIN)),
                 validateCodeHandler);
+    }
+    @SuppressWarnings("rawtypes")
+    @Bean
+    public RouterFunction routerFunction()
+    {
+        return RouterFunctions
+                .route(RequestPredicates.path("/fallback").and(RequestPredicates.accept(MediaType.TEXT_PLAIN)),
+                        hystrixFallbackHandler)
+                .andRoute(RequestPredicates.GET("/code").and(RequestPredicates.accept(MediaType.TEXT_PLAIN)),
+                        validateCodeHandler);
     }
 }
