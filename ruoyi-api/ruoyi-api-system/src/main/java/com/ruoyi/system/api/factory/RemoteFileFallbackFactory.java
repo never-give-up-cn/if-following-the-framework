@@ -1,5 +1,6 @@
 package com.ruoyi.system.api.factory;
 
+import com.ruoyi.system.api.Dto.SysFileInfo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
@@ -29,6 +30,12 @@ public class RemoteFileFallbackFactory implements FallbackFactory<RemoteFileServ
             public R<SysFile> upload(MultipartFile file)
             {
                 return R.fail("上传文件失败:" + throwable.getMessage());
+            }
+
+            @Override
+            public R<Boolean> saveFile(SysFileInfo sysFileInfo) {
+                log.info("文件入库失败:" + throwable.getMessage());
+                return R.fail("文件入库失败:" + throwable.getMessage());
             }
         };
     }
