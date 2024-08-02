@@ -24,14 +24,14 @@ public class RouterFunctionConfiguration
     @Autowired
     private HystrixFallbackHandler hystrixFallbackHandler;
 
-    @SuppressWarnings("rawtypes")
-    @Bean
-    public RouterFunction routerFunction()
-    {
-        return RouterFunctions.route(
-                RequestPredicates.GET("/code").and(RequestPredicates.accept(MediaType.TEXT_PLAIN)),
-                validateCodeHandler);
-    }
+//    @SuppressWarnings("rawtypes")
+//    @Bean
+//    public RouterFunction routerFunction()
+//    {
+//        return RouterFunctions.route(
+//                RequestPredicates.GET("/code").and(RequestPredicates.accept(MediaType.TEXT_PLAIN)),
+//                validateCodeHandler);
+//    }
     @SuppressWarnings("rawtypes")
     @Bean
     public RouterFunction routerFunction()
