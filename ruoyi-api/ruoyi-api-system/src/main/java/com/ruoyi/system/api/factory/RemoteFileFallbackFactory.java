@@ -37,6 +37,7 @@ public class RemoteFileFallbackFactory implements FallbackFactory<RemoteFileServ
                 log.info("文件入库失败:" + throwable.getMessage());
                 return R.fail("文件入库失败:" + throwable.getMessage());
             }
+
         };
     }
 }
