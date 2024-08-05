@@ -9,6 +9,13 @@ export function listUser(query) {
     params: query
   })
 }
+// 测试熔断降级
+export function testinfo(query) {
+  return request({
+    url: `/system/test/info/admin`,
+    method: 'get'
+  })
+}
 
 // 查询用户详细
 export function getUser(userId) {

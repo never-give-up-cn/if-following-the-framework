@@ -3,7 +3,7 @@ server:
   port: 8080
 
 # Spring
-spring: 
+spring:
   application:
     # 应用名称
     name: ruoyi-gateway
@@ -23,18 +23,32 @@ spring:
         # 共享配置
         shared-configs:
           - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
-    sentinel:
-      # 取消控制台懒加载
-      eager: true
-      transport:
-        # 控制台地址
-        dashboard: 124.70.186.211:8718
       # nacos配置持久化
-      datasource:
-        ds1:
-          nacos:
-            server-addr: 124.70.186.211:8848
-            dataId: sentinel-ruoyi-gateway
-            groupId: DEFAULT_GROUP
-            data-type: json
-            rule-type: gw-flow
+#      datasource:
+#        ds1:
+#          nacos:
+#            server-addr: 124.70.186.211:8848
+#            dataId: sentinel-ruoyi-gateway
+#            groupId: DEFAULT_GROUP
+#            data-type: json
+#            rule-type: gw-flow
+      filter:
+        url-patterns: /**
+        enabled: false
+    sentinel:
+      eager: true
+      enabled: true
+      transport:
+        port: 8719
+        dashboard: 192.168.1.5:8718
+        clientIp: 192.168.1.4
+  #  sentinel:
+#    eager: true
+#    enabled: true
+#    transport:
+#      port: 8719 # 假如被占用了会自动从8719开始依次+1扫描。直至找到未被占用的端口，默认8719
+#      # 控制台地址
+#      dashboard: 192.168.1.5:8718
+#      clientIp: 192.168.1.5
+  main:
+    allow-bean-definition-overriding: true

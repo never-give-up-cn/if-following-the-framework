@@ -23,3 +23,11 @@ spring:
         # 共享配置
         shared-configs:
           - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+    sentinel:
+      eager: true
+      enabled: true
+      transport:
+        port: 8719
+        dashboard: 192.168.1.5:8718
+        clientIp: 192.168.1.5
+
