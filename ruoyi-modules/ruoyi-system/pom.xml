@@ -97,6 +97,7 @@
             <artifactId>ruoyi-common-swagger</artifactId>
         </dependency>
 
+
     </dependencies>
 
     <build>
