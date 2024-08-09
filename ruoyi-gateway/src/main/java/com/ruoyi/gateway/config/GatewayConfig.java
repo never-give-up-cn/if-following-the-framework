@@ -63,10 +63,10 @@ public class GatewayConfig {
     private void initGatewayRules() {
         Set<GatewayFlowRule> rules = new HashSet<>();
         rules.add(new GatewayFlowRule("system-api")
-                .setCount(3) // 限流阈值
+                .setCount(30) // 限流阈值
                 .setIntervalSec(60)); // 统计时间窗口，单位是秒，默认是 1 秒
         rules.add(new GatewayFlowRule("code-api")
-                .setCount(5) // 限流阈值
+                .setCount(50) // 限流阈值
                 .setIntervalSec(60));
         // 加载网关限流规则
         GatewayRuleManager.loadRules(rules);
