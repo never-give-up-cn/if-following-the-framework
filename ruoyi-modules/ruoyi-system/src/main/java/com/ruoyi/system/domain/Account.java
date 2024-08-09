@@ -1,13 +1,13 @@
 package com.ruoyi.system.domain;
 
+import com.ruoyi.common.core.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
-public class Account {
+public class Account extends BaseEntity {
     private Long id;
-
     /**
      * 余额
      */

@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 @Service
 public class AccountServiceImpl implements AccountService {
@@ -46,6 +47,12 @@ public class AccountServiceImpl implements AccountService {
         accountMapper.updateById(account);
         log.info("扣减用户 {} 余额成功,扣减后用户账户余额为{}", userId, currentBalance);
         log.info("=============ACCOUNT END=================");
+    }
+
+    @DS("account")
+    @Override
+    public List<Account> list(Account account) {
+        return accountMapper.selectList(account);
     }
 
 }

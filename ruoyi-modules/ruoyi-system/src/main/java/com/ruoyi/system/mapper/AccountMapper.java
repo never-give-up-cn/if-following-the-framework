@@ -3,9 +3,19 @@ package com.ruoyi.system.mapper;
 import com.ruoyi.system.domain.Account;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 @Mapper
 public interface AccountMapper {
     public Account selectById(Long userId);
 
     public void updateById(Account account);
+
+    /**
+     * 获取余额列表
+     * @param account
+     * @return
+     */
+
+    List<Account> selectList(Account account);
 }
