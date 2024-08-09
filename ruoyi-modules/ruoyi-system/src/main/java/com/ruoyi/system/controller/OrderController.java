@@ -3,6 +3,8 @@ package com.ruoyi.system.controller;
 import com.ruoyi.system.Dto.PlaceOrderRequest;
 import com.ruoyi.system.service.OrderService;
 import io.swagger.annotations.ApiOperation;
+import org.apache.skywalking.apm.toolkit.trace.Trace;
+import org.apache.skywalking.apm.toolkit.trace.TraceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -12,10 +14,11 @@ import org.springframework.web.bind.annotation.*;
 public class OrderController {
     @Autowired
     private OrderService orderService;
-
+    @Trace
     @GetMapping("/test")
     public String str(){
-        return "-------------------";
+        String s = TraceContext.traceId();
+        return "-------------------"+s;
     }
 
     @PostMapping("/placeOrder")
