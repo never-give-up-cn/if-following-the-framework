@@ -14,10 +14,10 @@ spring:
     nacos:
       discovery:
         # 服务注册地址
-        server-addr: 124.70.186.211:8848
+        server-addr: 192.168.1.5:8848
       config:
         # 配置中心地址
-        server-addr: 124.70.186.211:8848
+        server-addr: 192.168.1.5:8848
         # 配置文件格式
         file-extension: yml
         # 共享配置
@@ -41,7 +41,7 @@ spring:
       transport:
         port: 8719
         dashboard: 192.168.1.5:8718
-        clientIp: 192.168.1.4
+        clientIp: 192.168.1.5
   #  sentinel:
 #    eager: true
 #    enabled: true
