@@ -18,4 +18,6 @@ public interface AccountMapper {
      */
 
     List<Account> selectList(Account account);
+
+    Account selectByFindId(Long id);
 }

@@ -19,4 +19,12 @@ public interface AccountService {
      */
     List<Account> list(Account account);
 
+    /**
+     * 获取详情
+     * @param id
+     * @return
+     */
+    Account selectConfigById(Long id);
+
+    String update(Account account);
 }
