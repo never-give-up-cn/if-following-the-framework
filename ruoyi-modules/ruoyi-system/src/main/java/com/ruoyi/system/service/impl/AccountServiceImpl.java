@@ -1,8 +1,11 @@
 package com.ruoyi.system.service.impl;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.ruoyi.common.core.utils.bean.BeanUtils;
 import com.ruoyi.system.domain.Account;
 import com.ruoyi.system.mapper.AccountMapper;
+import com.ruoyi.system.po.AccountPo;
 import com.ruoyi.system.service.AccountService;
 import io.seata.core.context.RootContext;
 import org.slf4j.Logger;
@@ -12,6 +15,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -27,8 +31,7 @@ public class AccountServiceImpl implements AccountService {
     @DS("account")
     @Override
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void reduceBalance(Long userId, Double price)
-    {
+    public void reduceBalance(Long userId, Double price) {
         log.info("=============ACCOUNT START=================");
         log.info("当前 XID: {}", RootContext.getXID());
 
@@ -36,8 +39,7 @@ public class AccountServiceImpl implements AccountService {
         Double balance = account.getBalance();
         log.info("下单用户{}余额为 {},商品总价为{}", userId, balance, price);
 
-        if (balance < price)
-        {
+        if (balance < price) {
             log.warn("用户 {} 余额不足，当前余额:{}", userId, balance);
             throw new RuntimeException("余额不足");
         }
@@ -52,7 +54,11 @@ public class AccountServiceImpl implements AccountService {
     @DS("account")
     @Override
     public List<Account> list(Account account) {
-        return accountMapper.selectList(account);
+        QueryWrapper<AccountPo> queryWrapper = new QueryWrapper<>();
+        queryWrapper.lambda().eq(AccountPo::getId, account.getId());
+        List<AccountPo> accountPos = accountMapper.selectList(queryWrapper);
+        List<Account> list = new ArrayList<>();
+        BeanUtils.copyProperties(accountPos,list);
+        return list;
     }
-
 }
