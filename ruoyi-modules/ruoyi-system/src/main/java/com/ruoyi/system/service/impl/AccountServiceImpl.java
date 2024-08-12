@@ -1,8 +1,11 @@
 package com.ruoyi.system.service.impl;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.ruoyi.common.core.utils.bean.BeanUtils;
 import com.ruoyi.system.domain.Account;
 import com.ruoyi.system.mapper.AccountMapper;
+import com.ruoyi.system.po.AccountPo;
 import com.ruoyi.system.service.AccountService;
 import io.seata.core.context.RootContext;
 import org.slf4j.Logger;
@@ -12,6 +15,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
