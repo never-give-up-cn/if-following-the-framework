@@ -1,9 +1,11 @@
 package com.ruoyi.system.service.impl;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.ruoyi.common.core.utils.bean.BeanUtils;
 import com.ruoyi.system.domain.Account;
 import com.ruoyi.system.mapper.AccountMapper;
+import com.ruoyi.system.mapper.AccountPoMapper;
 import com.ruoyi.system.po.AccountPo;
 import com.ruoyi.system.service.AccountService;
 import io.seata.core.context.RootContext;
@@ -23,6 +25,9 @@ public class AccountServiceImpl implements AccountService {
 
     @Resource
     private AccountMapper accountMapper;
+
+    @Resource
+    private AccountPoMapper accountPoMapper;
 
     /**
      * 事务传播特性设置为 REQUIRES_NEW 开启新的事务 重要！！！！一定要使用REQUIRES_NEW
@@ -53,13 +58,16 @@ public class AccountServiceImpl implements AccountService {
     @DS("account")
     @Override
     public List<Account> list(Account account) {
-//        QueryWrapper<AccountPo> queryWrapper = new QueryWrapper<>();
-//        queryWrapper.lambda().eq(AccountPo::getId, account.getId());
-//        List<AccountPo> accountPos = accountMapper.selectList(queryWrapper);
-//        List<Account> list = new ArrayList<>();
-//        BeanUtils.copyProperties(accountPos,list);
-        return accountMapper.selectList(account);
-//        return list;
+        QueryWrapper<AccountPo> queryWrapper = new QueryWrapper<>();
+        queryWrapper.lambda().eq(AccountPo::getId, account.getId());
+        List<AccountPo> accountPos = accountPoMapper.selectList(queryWrapper);
+        List<Account> list = new ArrayList<>();
+        for (AccountPo accountPo : accountPos) {
+            Account account1 = new Account();
+            BeanUtils.copyProperties(accountPo,account1);
+            list.add(account1);
+        }
+        return list;
     }
 
     @DS("account") // 每一层都需要使用多数据源注解切换所选择的数据库

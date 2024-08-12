@@ -15,7 +15,6 @@ public class Account extends BaseEntity {
 
     private Date lastUpdateTime;
 
-    private Long userId;
 
 
 }

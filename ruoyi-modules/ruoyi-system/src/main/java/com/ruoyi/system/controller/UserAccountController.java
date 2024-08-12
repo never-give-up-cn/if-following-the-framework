@@ -28,8 +28,8 @@ public class UserAccountController extends BaseController {
     @GetMapping("/list")
     @ApiOperation("用户余额")
     public TableDataInfo list(Account account) {
-        account.setUserId(SecurityUtils.getUserId());
-        startPage();
+        account.setId(SecurityUtils.getUserId());
+//        startPage();
         List<Account> list = accountService.list(account);
         return getDataTable(list);
     }

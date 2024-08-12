@@ -1,9 +1,11 @@
 package com.ruoyi.system.po;
 
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.util.Date;
 @Data
+@TableName("account")
 public class AccountPo {
     private Long id;
     /**
@@ -12,4 +14,5 @@ public class AccountPo {
     private Double balance;
 
     private Date lastUpdateTime;
+
 }
