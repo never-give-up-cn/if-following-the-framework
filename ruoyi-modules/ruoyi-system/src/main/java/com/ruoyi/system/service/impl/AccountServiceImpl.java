@@ -31,8 +31,7 @@ public class AccountServiceImpl implements AccountService {
     @DS("account")
     @Override
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void reduceBalance(Long userId, Double price)
-    {
+    public void reduceBalance(Long userId, Double price) {
         log.info("=============ACCOUNT START=================");
         log.info("当前 XID: {}", RootContext.getXID());
 
@@ -40,8 +39,7 @@ public class AccountServiceImpl implements AccountService {
         Double balance = account.getBalance();
         log.info("下单用户{}余额为 {},商品总价为{}", userId, balance, price);
 
-        if (balance < price)
-        {
+        if (balance < price) {
             log.warn("用户 {} 余额不足，当前余额:{}", userId, balance);
             throw new RuntimeException("余额不足");
         }
@@ -56,12 +54,13 @@ public class AccountServiceImpl implements AccountService {
     @DS("account")
     @Override
     public List<Account> list(Account account) {
-        QueryWrapper<AccountPo> queryWrapper = new QueryWrapper<>();
-        queryWrapper.lambda().eq(AccountPo::getId, account.getId());
-        List<AccountPo> accountPos = accountMapper.selectList(queryWrapper);
-        List<Account> list = new ArrayList<>();
-        BeanUtils.copyProperties(accountPos,list);
-        return list;
+//        QueryWrapper<AccountPo> queryWrapper = new QueryWrapper<>();
+//        queryWrapper.lambda().eq(AccountPo::getId, account.getId());
+//        List<AccountPo> accountPos = accountMapper.selectList(queryWrapper);
+//        List<Account> list = new ArrayList<>();
+//        BeanUtils.copyProperties(accountPos,list);
+        return accountMapper.selectList(account);
+//        return list;
     }
 
     @DS("account") // 每一层都需要使用多数据源注解切换所选择的数据库
@@ -69,6 +68,7 @@ public class AccountServiceImpl implements AccountService {
     public Account selectConfigById(Long id) {
         return accountMapper.selectByFindId(id);
     }
+
     @DS("account") // 每一层都需要使用多数据源注解切换所选择的数据库
     @Override
     public String update(Account account) {
