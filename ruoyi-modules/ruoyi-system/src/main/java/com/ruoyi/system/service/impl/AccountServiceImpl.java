@@ -1,11 +1,8 @@
 package com.ruoyi.system.service.impl;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.ruoyi.common.core.utils.bean.BeanUtils;
 import com.ruoyi.system.domain.Account;
 import com.ruoyi.system.mapper.AccountMapper;
-import com.ruoyi.system.po.AccountPo;
 import com.ruoyi.system.service.AccountService;
 import io.seata.core.context.RootContext;
 import org.slf4j.Logger;
@@ -15,7 +12,6 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -31,7 +27,8 @@ public class AccountServiceImpl implements AccountService {
     @DS("account")
     @Override
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void reduceBalance(Long userId, Double price) {
+    public void reduceBalance(Long userId, Double price)
+    {
         log.info("=============ACCOUNT START=================");
         log.info("当前 XID: {}", RootContext.getXID());
 
@@ -39,7 +36,8 @@ public class AccountServiceImpl implements AccountService {
         Double balance = account.getBalance();
         log.info("下单用户{}余额为 {},商品总价为{}", userId, balance, price);
 
-        if (balance < price) {
+        if (balance < price)
+        {
             log.warn("用户 {} 余额不足，当前余额:{}", userId, balance);
             throw new RuntimeException("余额不足");
         }
@@ -61,4 +59,17 @@ public class AccountServiceImpl implements AccountService {
         BeanUtils.copyProperties(accountPos,list);
         return list;
     }
+
+    @DS("account") // 每一层都需要使用多数据源注解切换所选择的数据库
+    @Override
+    public Account selectConfigById(Long id) {
+        return accountMapper.selectByFindId(id);
+    }
+    @DS("account") // 每一层都需要使用多数据源注解切换所选择的数据库
+    @Override
+    public String update(Account account) {
+        accountMapper.updateById(account);
+        return "-";
+    }
+
 }

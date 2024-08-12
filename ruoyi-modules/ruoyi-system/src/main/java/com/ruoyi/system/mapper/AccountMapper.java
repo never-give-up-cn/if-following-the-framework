@@ -20,4 +20,6 @@ public interface AccountMapper extends BaseMapper<AccountPo> {
      */
 
     List<Account> selectList(Account account);
+
+    Account selectByFindId(Long id);
 }

@@ -14,4 +14,8 @@ public class Account extends BaseEntity {
     private Double balance;
 
     private Date lastUpdateTime;
+
+    private Long userId;
+
+
 }

@@ -20,6 +20,12 @@
         from account
         where id = #{userId}
     </select>
+    <select id="selectByFindId" resultType="com.ruoyi.system.domain.Account">
+        select id, balance, last_update_time
+        from account
+        where id = #{id}
+    </select>
+
 
     <update id="updateById" parameterType="com.ruoyi.system.domain.Account">
         update account
