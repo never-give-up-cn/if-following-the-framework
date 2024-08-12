@@ -19,6 +19,13 @@
         <module>ruoyi-common-datascope</module>
         <module>ruoyi-common-datasource</module>
     </modules>
+    <dependencies>
+        <!--   mybatis-plus     -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
 
     <artifactId>ruoyi-common</artifactId>
     <packaging>pom</packaging>
