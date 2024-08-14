@@ -12,6 +12,11 @@ import java.util.List;
 public class RouterVo
 {
     /**
+     * 路由id
+     */
+
+    private Long id;
+    /**
      * 路由名字
      */
     private String name;
@@ -55,6 +60,14 @@ public class RouterVo
      * 子路由
      */
     private List<RouterVo> children;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getName()
     {

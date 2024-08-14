@@ -132,7 +132,11 @@
 		<include refid="selectMenuVo"/>
 		where menu_name=#{menuName} and parent_id = #{parentId} limit 1
 	</select>
-	
+	<select id="getMenuinfoByParentId" resultType="com.ruoyi.system.domain.SysMenu">
+		<include refid="selectMenuVo"/>
+		where  parent_id = #{id}
+	</select>
+
 	<update id="updateMenu" parameterType="SysMenu">
 		update sys_menu
 		<set>

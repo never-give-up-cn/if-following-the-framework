@@ -141,4 +141,20 @@ public interface ISysMenuService
      * @return 结果
      */
     public boolean checkMenuNameUnique(SysMenu menu);
+
+    /**
+     * 获取用户菜单
+     * @param userId
+     * @return
+     */
+    List<SysMenu> getmenuinfoById(Long userId);
+
+    /**
+     * 查询子菜单
+     * @param id
+     * @return
+     */
+    List<SysMenu> getMenuinfoByParentId(Long id);
+
+
 }

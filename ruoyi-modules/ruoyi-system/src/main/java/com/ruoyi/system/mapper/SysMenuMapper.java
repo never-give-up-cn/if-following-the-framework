@@ -122,4 +122,11 @@ public interface SysMenuMapper
      * @return 结果
      */
     public SysMenu checkMenuNameUnique(@Param("menuName") String menuName, @Param("parentId") Long parentId);
+
+    /**
+     * 获取子菜单
+     * @param id
+     * @return
+     */
+    List<SysMenu> getMenuinfoByParentId(Long id);
 }
