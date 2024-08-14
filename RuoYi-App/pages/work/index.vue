@@ -12,16 +12,17 @@
     </uni-swiper-dot>
 
     <!-- 宫格组件 -->
-    <uni-section title="系统管理" type="line"></uni-section>
+    <uni-section title="系统模块" type="line"></uni-section>
     <view class="grid-body">
-      <uni-grid :column="4" :showBorder="false" @change="changeGrid">
-        <uni-grid-item>
-          <view class="grid-item-box">
+      <!-- <uni-grid :column="4" :showBorder="false" @change="changeGrid"> -->
+      <uni-grid :column="4" :showBorder="false">
+        <uni-grid-item v-for="(item,key) in menulist" :key="key" >
+          <view class="grid-item-box"  @click="changeGrid(item,key)">
             <uni-icons type="person-filled" size="30"></uni-icons>
-            <text class="text">用户管理</text>
+            <text class="text">{{item.meta.title}}</text>
           </view>
         </uni-grid-item>
-        <uni-grid-item>
+        <!-- <uni-grid-item>
           <view class="grid-item-box">
             <uni-icons type="staff-filled" size="30"></uni-icons>
             <text class="text">角色管理</text>
@@ -68,13 +69,14 @@
             <uni-icons type="wallet-filled" size="30"></uni-icons>
             <text class="text">日志管理</text>
           </view>
-        </uni-grid-item>
+        </uni-grid-item> -->
       </uni-grid>
     </view>
   </view>
 </template>
 
 <script>
+import { getMenuinfo } from "@/api/system/menu.js";
   export default {
     data() {
       return {
@@ -89,18 +91,32 @@
           {
             image: '/static/images/banner/banner03.jpg'
           }
-        ]
+        ],
+		menulist:[]
       }
     },
+	onLoad() {
+	    // 页面加载时请求接口
+	    this.fetchData();
+	  },
     methods: {
+	  fetchData(){
+		this.loading = true
+		getMenuinfo().then(response => {
+			this.menulist = response.data
+			this.loading = false
+		})
+	  },
       clickBannerItem(item) {
         console.info(item)
       },
       changeSwiper(e) {
         this.current = e.detail.current
       },
-      changeGrid(e) {
-        this.$modal.showToast('模块建设中~')
+      changeGrid(item,key) {
+		  console.log(item.id)
+        // this.$modal.showToast('模块建设中~')
+		this.$tab.navigateTo(`/pages/system/menu/index?id=${item.id}`)
       }
     }
   }

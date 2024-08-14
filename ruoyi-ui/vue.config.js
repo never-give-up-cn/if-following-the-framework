@@ -35,7 +35,8 @@ module.exports = {
     proxy: {
       // detail: https://cli.vuejs.org/config/#devserver-proxy
       [process.env.VUE_APP_BASE_API]: {
-        target: `http://localhost:8080`,
+        // target: `http://localhost:8080`,
+        target: `https://ae62-1-65-218-250.ngrok-free.app`,
         // target: `http://192.168.1.5:12188`,
         changeOrigin: true,
         pathRewrite: {
