@@ -3,7 +3,7 @@ module.exports = {
   // baseUrl: 'https://vue.ruoyi.vip/prod-api',
   // baseUrl: 'http://192.168.1.5:12188',
   // baseUrl: 'http://localhost:8080',
-  baseUrl: 'https://ae62-1-65-218-250.ngrok-free.app',
+  baseUrl: 'https://cddf-1-65-218-250.ngrok-free.app',
   // 应用信息
   appInfo: {
     // 应用名称
