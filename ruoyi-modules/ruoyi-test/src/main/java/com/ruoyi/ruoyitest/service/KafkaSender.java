@@ -27,6 +27,6 @@ public class KafkaSender {
      */
     public void sendMsg(String topic, String message) {
 //        kafkaTemplate.send(topic, message);
-        kafkaTemplate.send(new ProducerRecord<>("your-topic", "1", message));
+        kafkaTemplate.send(new ProducerRecord<>(topic, "1", message));
     }
 }
