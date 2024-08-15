@@ -29,7 +29,7 @@ public class KafkaConsumer {
     }
 
     private void process(String message) {
-        int i = 1 / 0;
+        int i = 1 / 1;
         System.out.println("Received message: " + message + "---" + i);
         // 实现消息处理逻辑
     }
