@@ -330,7 +330,8 @@ public class SysMenuServiceImpl implements ISysMenuService {
 
     @Override
     public List<SysMenu> getMenuinfoByParentId(Long id) {
-        return this.menuMapper.getMenuinfoByParentId(id);
+        Long userid = SecurityUtils.getUserId();
+        return this.menuMapper.getMenuinfoByParentId(id,userid);
     }
 
     /**

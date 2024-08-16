@@ -126,7 +126,8 @@ public interface SysMenuMapper
     /**
      * 获取子菜单
      * @param id
+     * @param userid
      * @return
      */
-    List<SysMenu> getMenuinfoByParentId(Long id);
+    List<SysMenu> getMenuinfoByParentId(@Param("id") Long id,@Param("userid") Long userid);
 }
